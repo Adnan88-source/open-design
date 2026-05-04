@@ -1,0 +1,31 @@
+{
+  "name": "Open Design Dev",
+  "image": "mcr.microsoft.com/devcontainers/typescript-node:1-24-bookworm",
+  "features": {
+    "ghcr.io/devcontainers/features/github-cli:1": {}
+  },
+  "remoteEnv": {
+    "COREPACK_ENABLE_DOWNLOAD_PROMPT": "0"
+  },
+  "postCreateCommand": "corepack enable && corepack prepare pnpm@10.33.2 --activate && pnpm install",
+  "forwardPorts": [17456, 17573],
+  "portsAttributes": {
+    "17456": {
+      "label": "Open Design Daemon",
+      "onAutoForward": "silent"
+    },
+    "17573": {
+      "label": "Open Design Web",
+      "onAutoForward": "openBrowser"
+    }
+  },
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "dbaeumer.vscode-eslint",
+        "esbenp.prettier-vscode",
+        "ms-playwright.playwright"
+      ]
+    }
+  }
+}
